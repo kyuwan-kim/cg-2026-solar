@@ -20,45 +20,21 @@
       {value:'1',label:'1회'}, {value:'2',label:'2회'}, {value:'3',label:'3회'}, {value:'4',label:'4회'}]},
     {id:'advanced',type:'check',label:'거울·굴절·환경 반사',value:true}
   ]);
-  const profileKey='week7-task2-profile';
-  const profileIds=['mode','resolution','samples','bounces'];
-  const profileMessage=document.querySelector('#profile');
+  // TODO (실습 2): 여러 실제 기기의 측정 결과를 바탕으로 이 자동 선택 규칙을 수정한다.
+  // PC/노트북 구분은 브라우저가 보장하지 않으므로 저장한 기기별 설정이나 간단한 벤치마크를 활용할 수 있다.
   function chooseInitialProfile(){
     const mobile=navigator.userAgentData?.mobile || matchMedia('(pointer:coarse)').matches;
-    const fallback=mobile?{name:'모바일 기본값',mode:'0',resolution:'320',samples:'4',bounces:'1',advanced:false}
-                         :{name:'데스크톱 기본값',mode:'0',resolution:'640',samples:'8',bounces:'2',advanced:true};
-    try{
-      const saved=localStorage.getItem(profileKey);
-      if(!saved)return fallback;
-      const profile=JSON.parse(saved);
-      if(!profile||typeof profile.advanced!=='boolean'||!profileIds.every(id=>{
-        const select=document.querySelector(`#ui .ctl[data-id="${id}"] select`);
-        return typeof profile[id]==='string'&&[...select.options].some(option=>option.value===profile[id]);
-      }))throw Error('저장된 설정이 올바르지 않습니다.');
-      return {...profile,name:'이 브라우저에 저장된 설정'};
-    }catch(e){
-      fallback.warning=`설정을 불러오지 못해 기본값을 사용합니다: ${e.message}`;
-      return fallback;
-    }
+    return mobile?{name:'모바일 기본값',resolution:'320',samples:'4',bounces:'1',advanced:false}
+                 :{name:'데스크톱 기본값',resolution:'640',samples:'8',bounces:'2',advanced:true};
   }
   const initialProfile=chooseInitialProfile();
-  for(const id of profileIds){
+  for(const id of ['resolution','samples','bounces']){
     S[id]=initialProfile[id];
     document.querySelector(`#ui .ctl[data-id="${id}"] select`).value=S[id];
   }
   S.advanced=initialProfile.advanced;
   document.querySelector('#ui .ctl[data-id="advanced"] input').checked=S.advanced;
-  profileMessage.textContent=`자동 시작 설정: ${initialProfile.name} · ${S.resolution}×${Number(S.resolution)*9/16} · ${S.samples}표본 · ${S.bounces}회 반사 · 고급 효과 ${S.advanced?'켬':'끔'}${initialProfile.warning?' · '+initialProfile.warning:''}`;
-  document.querySelector('#save-profile').addEventListener('click',()=>{
-    try{
-      const profile={advanced:S.advanced};
-      for(const id of profileIds)profile[id]=S[id];
-      localStorage.setItem(profileKey,JSON.stringify(profile));
-      profileMessage.textContent='이 브라우저에 현재 설정을 저장했습니다. 다음 접속부터 자동 적용됩니다.';
-    }catch(e){
-      profileMessage.textContent=`설정을 저장하지 못했습니다: ${e.message}`;
-    }
-  });
+  document.querySelector('#profile').textContent=`자동 시작 설정: ${initialProfile.name} · ${S.resolution}×${Number(S.resolution)*9/16} · ${S.samples}표본 · ${S.bounces}회 반사 · 고급 효과 ${S.advanced?'켬':'끔'}`;
   const rasterVS=`#version 300 es
   layout(location=0) in vec3 aPos;
   layout(location=1) in vec3 aNormal;
