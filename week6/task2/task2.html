@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실습 2 · 나만의 태양계 행성 재질</title>
+<link rel="stylesheet" href="../demo/demo.css">
+<style>
+.wrap { grid-template-columns: minmax(0, 1fr) 20rem; height: 100vh; height: 100dvh; }
+.stage { position: relative; display: block; min-height: 320px; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; touch-action: none; }
+#status { font-size: 12px; }
+@media (max-width: 800px) {
+  .wrap { display: block; height: auto; }
+  .stage { height: 70vh; height: 70dvh; min-height: 320px; }
+  .panel { max-height: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage"><canvas id="cv" aria-label="태양과 행성 장면. 드래그로 회전하고 휠로 확대" tabindex="0"></canvas></div>
+  <aside class="panel">
+    <h1>실습 2 · 태양과 행성</h1>
+    <p class="sub">드래그: 회전 · 휠: 확대/축소</p>
+    <div id="ui"></div>
+    <button id="reset">시점 초기화</button>
+    <p id="status" role="status">텍스처 로딩 중…</p>
+    <p class="note">태양이 가까우면 식생이 넓어지고, 멀어지면 바위가 드러납니다. 누적된 충돌은 식생과 바위 위에 흔적을 남깁니다. 비교를 체크하면 두 마스크가 꺼집니다. 마스크에서 흰색은 해당 영역을 뜻합니다. 태양을 등진 면과 서로 가리는 곳은 어두워집니다.</p>
+    <p>텍스처: Poly Haven · CC0<br>환경 반사는 6주차 실습 1의 교육용 근사입니다.</p>
+  </aside>
+</div>
+<script src="../demo/demo.js"></script>
+<script src="task2.js"></script>
+</body>
+</html>
