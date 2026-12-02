@@ -20,15 +20,13 @@
       {value:'1',label:'1회'}, {value:'2',label:'2회'}, {value:'3',label:'3회'}, {value:'4',label:'4회'}]},
     {id:'advanced',type:'check',label:'거울·굴절·환경 반사',value:true}
   ]);
-  // TODO (실습 2): 여러 실제 기기의 측정 결과를 바탕으로 이 자동 선택 규칙을 수정한다.
-  // PC/노트북 구분은 브라우저가 보장하지 않으므로 저장한 기기별 설정이나 간단한 벤치마크를 활용할 수 있다.
   function chooseInitialProfile(){
-    const mobile=navigator.userAgentData?.mobile || matchMedia('(pointer:coarse)').matches;
-    return mobile?{name:'모바일 기본값',resolution:'320',samples:'4',bounces:'1',advanced:false}
-                 :{name:'데스크톱 기본값',resolution:'640',samples:'8',bounces:'2',advanced:true};
+    const mobile=navigator.userAgentData?.mobile || /iPhone|iPod|Android/i.test(navigator.userAgent);
+    return {name:mobile?'모바일 적정 설정':'노트북 측정 기준 설정',
+      mode:'2',resolution:'1280',samples:mobile?'16':'32',bounces:'3',advanced:true};
   }
   const initialProfile=chooseInitialProfile();
-  for(const id of ['resolution','samples','bounces']){
+  for(const id of ['mode','resolution','samples','bounces']){
     S[id]=initialProfile[id];
     document.querySelector(`#ui .ctl[data-id="${id}"] select`).value=S[id];
   }
