@@ -20,12 +20,14 @@
       {value:'1',label:'1회'}, {value:'2',label:'2회'}, {value:'3',label:'3회'}, {value:'4',label:'4회'}]},
     {id:'advanced',type:'check',label:'거울·굴절·환경 반사',value:true}
   ]);
+  // 새로 열거나 새로고침할 때 기기 종류에 맞는 시작 설정을 고른다.
   function chooseInitialProfile(){
     const mobile=navigator.userAgentData?.mobile || /iPhone|iPod|Android/i.test(navigator.userAgent);
     return {name:mobile?'모바일 적정 설정':'노트북 측정 기준 설정',
       mode:'2',resolution:'1280',samples:mobile?'16':'32',bounces:'3',advanced:true};
   }
   const initialProfile=chooseInitialProfile();
+  // 선택한 값을 내부 상태와 화면 조작부에 모두 반영한다.
   for(const id of ['mode','resolution','samples','bounces']){
     S[id]=initialProfile[id];
     document.querySelector(`#ui .ctl[data-id="${id}"] select`).value=S[id];
