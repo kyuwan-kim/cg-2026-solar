@@ -160,5 +160,3 @@ color += uEnvPower * ao * envColor * envF0;
 ### 5. AI 활용과 수정
 
 Copilot의 제안으로 장면과 PBR 계산을 구성한 뒤, 대화를 통해 얼음 대신 식생을 사용하고 경계와 녹색에 노이즈를 넣도록 수정 요청했습니다. 반질거림을 줄이고 태양 방향의 명암, 위성의 동주기 자전, 마스크 보기와 비교·정지 기능을 추가하도록 조정했습니다. 코드 수정은 Copilot이 수행했습니다.
-
-바탕 텍스처는 [Poly Haven Rock Boulder Dry](https://polyhaven.com/a/rock_boulder_dry), 환경 이미지는 [Studio Small 09](https://polyhaven.com/a/studio_small_09)이며 둘 다 CC0입니다. ARM은 R=AO, G=roughness, B=metallic이고 normal map은 OpenGL 방향(`nor_gl`)입니다. 환경 반사는 LDR 이미지와 밉맵을 이용한 교육용 근사입니다.
